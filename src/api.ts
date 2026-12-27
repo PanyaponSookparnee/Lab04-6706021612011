@@ -32,5 +32,35 @@ async function addRequest(name:string) {
        }
 }
 
+async function borrowRequest(id:number, userId:string) {
+       const res = await fetch(`/api/items/${id}/borrow`,{
+              method : "POST",
+              headers : {"Content-Type" : "application/json"},
+              body : JSON.stringify({userId})
+       })
+       if(!res.ok){
+              const body = await res.json()
+              throw new Error(body.message)
+       }
+       
+}
+async function returnRequest(id:number) {
+       const res = await fetch(`/api/items/${id}/return`, {
+              method : "POST",
+       })
+       if(!res.ok){
+              const body = await res.json()
+              throw new Error(body.message)
+       }
+}
+async function removeRequest(id:number) {
+       const res = await fetch(`/api/items/${id}`,{
+              method: "DELETE"
+       })
+       if(!res.ok){
+              const body = await res.json()
+              throw new Error(body.message)
+       }
+}
 
-export {getItems,addRequest};
+export {getItems,addRequest,borrowRequest,removeRequest,returnRequest};
