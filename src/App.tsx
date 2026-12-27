@@ -13,12 +13,14 @@
 //   - ลบ useEffect และ state 3 ตัว ใช้ useQuery({ queryKey: ["items"], queryFn: getItems })
 //
 // CP3 ใส่ <AddForm /> เหนือบรรทัดสรุป แล้วเขียน mutation ใน AddForm.tsx และ EquipmentRow.tsx
-import { getItems,addRequest } from "./api";
+import { getItems,addRequest, borrowRequest } from "./api";
 import { useEffect, useState } from "react";
 import type { Equipment } from "./types";
 import { EquipmentList } from "./components/EquipmentList";
 import { listAvailable } from "./domain/borrowRules";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { USER_ID } from "./user";
+import { AddForm } from "./components/AddForm";
 
 
 export default function App() {
@@ -26,11 +28,19 @@ export default function App() {
     queryKey:["items"],
     queryFn : getItems,
   })
+
   if(isPending) return <p>กำลังโหลด...</p>
   if(isError) return <p role="alert">{error.message}</p>
+
+
+
   return (
     <main>
       <h1>ระบบยืม-คืนอุปกรณ์</h1>
+      <AddForm/>
+      <p>
+        มีอุปกรณ์ {data.length} รายการ ว่าง {listAvailable(data).length}
+      </p>
       <EquipmentList items={data}/>
     </main>
   );
